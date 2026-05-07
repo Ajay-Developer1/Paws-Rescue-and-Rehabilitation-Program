@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medical Care</title>
+<link rel="stylesheet" href="./Header and nav.css">
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI",sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#1e4fa1,#4b7bec);
+  min-height:100vh;
+  font-size:15px;
+  overflow-x:hidden;
+}
+
+/* ===== MAIN ===== */
+.main{
+  padding:20px;
+  margin-left:260px;
+  width:calc(100% - 260px);
+  transition:all 0.3s ease;
+}
+
+.main.full{
+  margin-left:0;
+  width:100%;
+}
+
+/* ===== TITLE ===== */
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:20px 0;
+}
+
+.top h1{
+  color:white;
+}
+
+/* ===== CARDS ===== */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:15px;
+  margin-bottom:15px;
+}
+
+.card{
+  color:white;
+  padding:15px;
+  border-radius:10px;
+}
+
+.red{background:#e74c3c;}
+.yellow{background:#f1c40f;}
+.green{background:#2ecc71;}
+.blue{background:#3498db;}
+
+/* ===== TABLE ===== */
+.table{
+  margin-top:20px;
+  background:white;
+  border-radius:10px;
+  overflow:auto;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  table-layout:fixed;
+}
+
+th,td{
+  padding:12px;
+  border-bottom:1px solid #eee;
+  text-align:center;
+}
+
+th:first-child, td:first-child{
+  text-align:left;
+}
+
+/* ===== STATUS ===== */
+.status{
+  padding:6px 10px;
+  border-radius:8px;
+  color:white;
+  font-size:12px;
+}
+
+.diagnosis{background:#e74c3c;}
+.treatment{background:#f1c40f;color:black;}
+.recovered{background:#2ecc71;}
+
+button{
+  padding:6px 10px;
+  border:none;
+  border-radius:6px;
+  color:white;
+  background:#3498db;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .sidebar{
+    width:220px;
+  }
+
+  .main{
+    margin-left:0;
+    width:100%;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ✅ SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <h2 class="logo">
+  <img src="https://i.postimg.cc/NjDChGWh/Whats-App-Image-2026-03-23-at-12-33-09.jpg" alt="logo">
+  PAWS
+</h2>
+  <a href="admin_dashboard.html"> Dashboard</a>
+  <a href="admin_rescue.html">Rescue Cases</a>
+  <a href="admin_add_ngo.html">NGOs</a>
+  <a href="medical_care.html" class="active">Medical Care</a>
+  <a href="./admin_adoption.html">Adoption</a>
+  <a href="./admin_shelter.html">Shelters</a>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="main">
+
+<!-- ✅ HEADER WITH HAMBURGER -->
+<div class="header">
+  <div class="header-left">
+    <span class="menu" id="menu">☰</span>
+
+    <div class="logo-image">
+      <img src="https://i.postimg.cc/NjDChGWh/Whats-App-Image-2026-03-23-at-12-33-09.jpg" alt="logo">
+      PAWS RESCUE
+    </div>
+  </div>
+
+  <div class="header-right">
+    🔔
+    <img src="https://i.postimg.cc/13R6TS5d/4th-hokage-PNG.webp" class="profile-img">
+  </div>
+</div>
+
+<!-- Title -->
+<div class="top">
+  <h1>Medical Care</h1>
+</div>
+
+<!-- Cards -->
+<div class="cards">
+  <div class="card red">Under Diagnosis<br><h2>8</h2></div>
+  <div class="card yellow">In Treatment<br><h2>14</h2></div>
+  <div class="card green">Recovered<br><h2>7</h2></div>
+  <div class="card blue">Total Cases<br><h2>29</h2></div>
+</div>
+
+<!-- Table -->
+<div class="table">
+<table>
+<tr>
+<th>Animal</th>
+<th>Condition</th>
+<th>NGO</th>
+<th>Status</th>
+<th>Last Update</th>
+<th>Action</th>
+</tr>
+
+<tr>
+<td>Injured Dog</td>
+<td>Leg fracture</td>
+<td>Hope Shelter</td>
+<td><span class="status diagnosis">Diagnosis</span></td>
+<td>10 min ago</td>
+<td>
+<button class="view-btn">View</button>
+</td>
+</tr>
+
+<tr>
+<td>Cat with Infection</td>
+<td>Skin infection</td>
+<td>Paws Haven</td>
+<td><span class="status treatment">Treatment</span></td>
+<td>25 min ago</td>
+<td>
+<button class="view-btn">View</button>
+</td>
+</tr>
+
+<tr>
+<td>Stray Bird</td>
+<td>Broken wing</td>
+<td>Wildlife Care</td>
+<td><span class="status treatment">Treatment</span></td>
+<td>1 hr ago</td>
+<td>
+<button class="view-btn">View</button>
+</td>
+</tr>
+
+<tr>
+<td>Puppy</td>
+<td>Vaccination</td>
+<td>Animal Rescue</td>
+<td><span class="status recovered">Recovered</span></td>
+<td>2 hrs ago</td>
+<td>
+<button class="view-btn">View</button>
+</td>
+</tr>
+
+<tr>
+<td>Rabbit</td>
+<td>Digestive issue</td>
+<td>Pet Care Center</td>
+<td><span class="status diagnosis">Diagnosis</span></td>
+<td>3 hrs ago</td>
+<td>
+<button class="view-btn">View</button>
+</td>
+</tr>
+
+<tr>
+<td>Horse</td>
+<td>Lameness</td>
+<td>Equine Shelter</td>
+<td><span class="status treatment">Treatment</span></td>
+<td>4 hrs ago</td>
+<td>
+<button class="view-btn">View</button>
+</td>
+</tr>
+</table>
+</div>
+
+</div>
+
+<!-- ✅ SIDEBAR SCRIPT -->
+<script>
+// ===== SIDEBAR =====
+const menu = document.getElementById("menu");
+const sidebar = document.getElementById("sidebar");
+const main = document.querySelector(".main");
+
+// Toggle sidebar
+menu.onclick = (e) => {
+  e.stopPropagation();
+
+  sidebar.classList.toggle("closed");
+  main.classList.toggle("full");
+};
+
+// Close when clicking outside
+document.addEventListener("click", (e) => {
+  const insideSidebar = sidebar.contains(e.target);
+  const isMenu = menu.contains(e.target);
+
+  if (!insideSidebar && !isMenu) {
+    sidebar.classList.add("closed");
+    main.classList.add("full");
+  }
+});
+
+// Prevent close when clicking sidebar
+sidebar.onclick = (e) => {
+  e.stopPropagation();
+};
+
+
+
+// ===== MEDICAL BUTTONS =====
+function setupMedicalButtons() {
+  const viewButtons = document.querySelectorAll('.view-btn');
+
+  viewButtons.forEach(btn => {
+    btn.onclick = () => {
+      const row = btn.closest('tr');
+
+      const animal = row.cells[0].textContent;
+      const condition = row.cells[1].textContent;
+      const ngo = row.cells[2].textContent;
+      const status = row.cells[3].textContent.trim();
+
+      alert(`Animal: ${animal}\nCondition: ${condition}\nNGO: ${ngo}\nStatus: ${status}`);
+    };
+  });
+}
+
+// INIT
+document.addEventListener("DOMContentLoaded", () => {
+  setupMedicalButtons();
+});
+</script>
+
+</body>
+</html>

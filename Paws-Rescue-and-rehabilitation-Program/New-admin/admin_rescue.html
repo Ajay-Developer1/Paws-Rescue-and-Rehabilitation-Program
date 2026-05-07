@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rescue Cases</title>
+<link rel="stylesheet" href="./Header and nav.css">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI",sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#1e4fa1,#4b7bec);
+  min-height:100vh;
+  font-size:15px;
+  overflow-x:hidden;
+}
+
+/* ===== MAIN ===== */
+.main{
+  padding:20px;
+  margin-left:260px;
+  width:calc(100% - 260px);
+  transition:all 0.3s ease;
+}
+
+.main.full{
+  margin-left:0;
+  width:100%;
+}
+
+/* ===== CARDS ===== */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:15px;
+  margin:20px 0;
+}
+
+.card{
+  color:white;
+  padding:15px;
+  border-radius:10px;
+}
+
+.orange{background:#f39c12;}
+.red{background:#e74c3c;}
+.blue{background:#3498db;}
+.green{background:#16a085;}
+
+/* ===== FILTERS ===== */
+.filters{
+  background:white;
+  padding:15px;
+  border-radius:10px;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.filters input,
+.filters select{
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #ddd;
+}
+
+/* ===== TABLE ===== */
+.table{
+  margin-top:20px;
+  background:white;
+  border-radius:10px;
+  overflow:auto;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+th,td{
+  padding:12px;
+  text-align:left;
+  border-bottom:1px solid #eee;
+}
+
+/* ===== STATUS ===== */
+.status{
+  padding:5px 10px;
+  border-radius:8px;
+  color:white;
+  font-size:12px;
+}
+
+.pending{background:#f39c12;}
+.progress{background:#3498db;}
+.done{background:#2ecc71;}
+
+/* ===== BUTTON ===== */
+button{
+  padding:8px 12px;
+  border:none;
+  border-radius:8px;
+  background:#3498db;
+  color:white;
+  cursor:pointer;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+
+  .sidebar{
+    width:220px;
+  }
+
+  .main{
+    margin-left:0;
+    width:100%;
+  }
+
+  .header{
+    flex-direction:column;
+    gap:10px;
+  }
+
+  .filters{
+    flex-direction:column;
+  }
+
+  .filters input,
+  .filters select{
+    width:100%;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar" id="sidebar">
+   <h2 class="logo">
+  <img src="https://i.postimg.cc/NjDChGWh/Whats-App-Image-2026-03-23-at-12-33-09.jpg" alt="logo">
+  PAWS
+</h2>
+ <a href="admin_dashboard.html">Dashboard</a>
+  <a href="admin_rescue.html" class="active">Rescue Cases</a>
+  <a href="admin_add_ngo.html">NGOs</a>
+  <a href="medical_care.html">Medical Care</a>
+    <a href="./admin_adoption.html">Adoption</a>
+  <a href="./admin_shelter.html">Shelters</a>
+</div>
+
+<!-- Overlay -->
+<div class="overlay" id="overlay"></div>
+
+<div class="main">
+
+<div class="header">
+  <div class="header-left">
+    <span class="menu" id="menu">☰</span>
+
+    <div class="logo-image">
+      <img src="https://i.postimg.cc/NjDChGWh/Whats-App-Image-2026-03-23-at-12-33-09.jpg" alt="logo">
+      PAWS RESCUE
+    </div>
+  </div>
+
+  <div class="header-right">
+    🔔
+    <img src="https://i.postimg.cc/13R6TS5d/4th-hokage-PNG.webp" class="profile-img">
+  </div>
+</div>
+
+<div class="cards">
+  <div class="card orange">Pending<br><h2>9</h2></div>
+  <div class="card red">In Progress<br><h2>7</h2></div>
+  <div class="card blue">Rescued<br><h2>11</h2></div>
+  <div class="card green">Adoption<br><h2>4</h2></div>
+</div>
+
+<div class="filters">
+  <input type="text" id="searchInput" placeholder="Search cases...">
+  <select id="statusSelect">
+    <option value="">All Status</option>
+    <option value="Pending">Pending</option>
+    <option value="In Progress">In Progress</option>
+    <option value="Rescued">Rescued</option>
+  </select>
+  <select id="locationSelect">
+    <option value="">All Locations</option>
+    <option value="Downtown">Downtown</option>
+    <option value="Park">Park</option>
+    <option value="Queens">Queens</option>
+  </select>
+</div>
+
+<div class="table">
+<table>
+<!-- SAME TABLE (unchanged) -->
+<tr>
+<th>Case</th>
+<th>Location</th>
+<th>Reporter</th>
+<th>Status</th>
+<th>Time</th>
+<th>Action</th>
+</tr>
+
+<tr>
+<td>Injured cat</td>
+<td>Downtown</td>
+<td>Ajay</td>
+<td><span class="status pending">Pending</span></td>
+<td>15 min</td>
+<td><button>Action</button></td>
+</tr>
+
+<tr>
+<td>Stray dog</td>
+<td>Park</td>
+<td>srinath</td>
+<td><span class="status progress">In Progress</span></td>
+<td>30 min</td>
+<td><button>Action</button></td>
+</tr>
+
+<tr>
+<td>Injured kitten</td>
+<td>City Market</td>
+<td>Rachel</td>
+<td><span class="status pending">Pending</span></td>
+<td>5 min</td>
+<td><button>Action</button></td>
+</tr>
+
+<tr>
+<td>Dog hit by car</td>
+<td>Highway रोड</td>
+<td>Karthik</td>
+<td><span class="status progress">In Progress</span></td>
+<td>12 min</td>
+<td><button>Action</button></td>
+</tr>
+
+<tr>
+<td>Abandoned puppies</td>
+<td>Old Town</td>
+<td>Beulah</td>
+<td><span class="status done">Rescued</span></td>
+<td>1 hr</td>
+<td><button>Action</button></td>
+</tr>
+
+<tr>
+<td>Cat stuck on tree</td>
+<td>Green Park</td>
+<td>Ummara</td>
+<td><span class="status progress">In Progress</span></td>
+<td>20 min</td>
+<td><button>Action</button></td>
+</tr>
+
+<tr>
+<td>Injured cow</td>
+<td>Village Area</td>
+<td>Ravi</td>
+<td><span class="status pending">Pending</span></td>
+<td>2 hr</td>
+<td><button>Action</button></td>
+</tr>
+
+<tr>
+<td>Dog with infection</td>
+<td>Downtown</td>
+<td>Aisha</td>
+<td><span class="status done">Rescued</span></td>
+<td>3 hr</td>
+<td><button>Action</button></td>
+</tr>
+
+</table>
+</div>
+
+</div>
+
+<script>
+// Hamburger Toggle
+// ===== SIDEBAR =====
+const menu = document.getElementById("menu");
+const sidebar = document.getElementById("sidebar");
+const main = document.querySelector(".main");
+
+// Toggle sidebar
+menu.onclick = (e) => {
+  e.stopPropagation();
+
+  sidebar.classList.toggle("closed");
+  main.classList.toggle("full");
+};
+
+// Close when clicking outside
+document.addEventListener("click", (e) => {
+  const insideSidebar = sidebar.contains(e.target);
+  const isMenu = menu.contains(e.target);
+
+  if (!insideSidebar && !isMenu) {
+    sidebar.classList.add("closed");
+    main.classList.add("full");
+  }
+});
+
+// Prevent closing when clicking sidebar
+sidebar.onclick = (e) => {
+  e.stopPropagation();
+};
+
+
+
+// ===== ACTION BUTTON LOGIC =====
+function handleAction(button) {
+  const row = button.closest('tr');
+  const statusSpan = row.querySelector('.status');
+  const currentStatus = statusSpan.textContent;
+
+  if (currentStatus === 'Pending') {
+    statusSpan.textContent = 'In Progress';
+    statusSpan.className = 'status progress';
+    alert('Case updated to In Progress');
+  } 
+  else if (currentStatus === 'In Progress') {
+    statusSpan.textContent = 'Rescued';
+    statusSpan.className = 'status done';
+    alert('Case updated to Rescued');
+  } 
+  else {
+    alert('Already Rescued');
+  }
+}
+
+
+
+// ===== TABLE + FILTER =====
+document.addEventListener('DOMContentLoaded', () => {
+
+  // Attach action buttons
+  const buttons = document.querySelectorAll('button');
+
+  buttons.forEach(button => {
+    if (button.textContent === 'Action') {
+      button.onclick = function () {
+        handleAction(this);
+      };
+    }
+  });
+
+  const searchInput = document.getElementById('searchInput');
+  const statusSelect = document.getElementById('statusSelect');
+  const locationSelect = document.getElementById('locationSelect');
+  const table = document.querySelector('table');
+  const rows = table.querySelectorAll('tr');
+
+  function filterTable() {
+    const searchValue = searchInput.value.toLowerCase();
+    const statusValue = statusSelect.value;
+    const locationValue = locationSelect.value;
+
+    rows.forEach((row, index) => {
+      if (index === 0) return;
+
+      const cells = row.querySelectorAll('td');
+      const caseText = cells[0].textContent.toLowerCase();
+      const locationText = cells[1].textContent;
+      const statusText = cells[3].textContent;
+
+      const matchSearch = caseText.includes(searchValue);
+      const matchStatus = !statusValue || statusText === statusValue;
+      const matchLocation = !locationValue || locationText === locationValue;
+
+      row.style.display = (matchSearch && matchStatus && matchLocation) ? '' : 'none';
+    });
+  }
+
+  // Events
+  searchInput.addEventListener('input', filterTable);
+  statusSelect.addEventListener('change', filterTable);
+  locationSelect.addEventListener('change', filterTable);
+});
+
+</script>
+
+</body>
+</html>

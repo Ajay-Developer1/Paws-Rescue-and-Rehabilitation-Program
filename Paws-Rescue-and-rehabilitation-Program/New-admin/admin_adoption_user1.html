@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Application Details</title>
+<link rel="stylesheet" href="./Header and nav.css">
+
+<style>
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI",sans-serif;
+}
+
+/* BODY */
+body{
+  background:linear-gradient(135deg,#1e4fa1,#4b7bec);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ===== MAIN ===== */
+.main{
+  padding:20px;
+  margin-left:260px;
+  width:calc(100% - 260px);
+  transition:all 0.3s ease;
+}
+
+/* when sidebar closed */
+.main.full{
+  margin-left:0;
+  width:100%;
+}
+
+/* ===== FORM BOX ===== */
+.form-box{
+  background:white;
+  border-radius:12px;
+  padding:25px;
+  max-width:800px;
+  margin:auto;
+}
+
+/* TITLE */
+.form-box h2{
+  margin-bottom:10px;
+}
+
+.form-box p{
+  margin-bottom:20px;
+  color:#555;
+}
+
+/* SECTION */
+.section-title{
+  margin-top:20px;
+  margin-bottom:10px;
+  font-weight:bold;
+  color:#1e4fa1;
+}
+
+/* FIELD */
+.field{
+  margin-bottom:15px;
+}
+
+.label{
+  font-size:14px;
+  color:#555;
+}
+
+.value{
+  font-size:16px;
+  font-weight:600;
+  margin-top:3px;
+  color:#000;
+}
+
+/* CHECKBOX TEXT */
+.checkbox{
+  margin-top:15px;
+  font-weight:500;
+  color:green;
+}
+
+/* ===== BUTTONS ===== */
+.actions{
+  display:flex;
+  gap:15px;
+  margin-top:25px;
+}
+
+.accept{
+  flex:1;
+  padding:12px;
+  border:none;
+  border-radius:8px;
+  background:#2ecc71;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.accept:hover{
+  background:#27ae60;
+}
+
+.reject{
+  flex:1;
+  padding:12px;
+  border:none;
+  border-radius:8px;
+  background:#e74c3c;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.reject:hover{
+  background:#c0392b;
+}
+
+/* ===== SECTION TOP ===== */
+.section-top{
+  margin-bottom:15px;
+}
+
+/* ===== BACK BUTTON ===== */
+.back-btn{
+  background:white;
+  border:none;
+  padding:10px 16px;
+  border-radius:10px;
+  font-size:14px;
+  cursor:pointer;
+
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+  transition:all 0.25s ease;
+}
+
+/* hover */
+.back-btn:hover{
+  background:#1e4fa1;
+  color:white;
+  transform:translateX(-4px);
+}
+
+/* click effect */
+.back-btn:active{
+  transform:scale(0.95);
+}
+
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+
+  .main{
+    margin-left:0;
+    width:100%;
+  }
+
+  .form-box{
+    padding:18px;
+  }
+
+  .actions{
+    flex-direction:column;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar" id="sidebar">
+  <h2 class="logo">
+    <img src="https://i.postimg.cc/NjDChGWh/Whats-App-Image-2026-03-23-at-12-33-09.jpg">
+    PAWS
+  </h2>
+
+  <a href="admin_dashboard.html">Dashboard</a>
+  <a href="admin_rescue.html">Rescue Cases</a>
+  <a href="admin_add_ngo.html">NGOs</a>
+  <a href="medical_care.html">Medical Care</a>
+  <a href="./admin_adoption.html">Adoption</a>
+  <a href="admin_shelter.html">Shelters</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- Header -->
+<div class="header">
+  <div class="header-left">
+    <span class="menu" id="menu">☰</span>
+
+    <div class="logo-image">
+      <img src="https://i.postimg.cc/NjDChGWh/Whats-App-Image-2026-03-23-at-12-33-09.jpg">
+      PAWS RESCUE
+    </div>
+  </div>
+
+  <div class="header-right">
+    🔔
+    <img src="https://i.postimg.cc/13R6TS5d/4th-hokage-PNG.webp" class="profile-img">
+  </div>
+</div>
+ <!-- BACK BUTTON -->
+  <div class="section-top">
+    <button class="back-btn" id="backBtn">
+      ← Back to Applications
+    </button>
+  </div>
+
+<!-- APPLICATION -->
+<div class="form-box">
+
+<h2>🐾 Pet Adoption Application</h2>
+<p>Help us find a loving and responsible home for our rescued animals.</p>
+
+<div class="section-title">Personal Information</div>
+
+<div class="field">
+<div class="label">Full Name</div>
+<div class="value">John Doe</div>
+</div>
+
+<div class="field">
+<div class="label">Email Address</div>
+<div class="value">john@example.com</div>
+</div>
+
+<div class="field">
+<div class="label">Phone Number</div>
+<div class="value">9876543210</div>
+</div>
+
+<div class="field">
+<div class="label">City / Location</div>
+<div class="value">Hyderabad</div>
+</div>
+
+<div class="field">
+<div class="label">Aadhar</div>
+<div class="value">Uploaded</div>
+</div>
+
+<div class="section-title">Pet Details</div>
+
+<div class="field">
+<div class="label">Pet Name / ID</div>
+<div class="value">Dog-102</div>
+</div>
+
+<div class="field">
+<div class="label">Type of Animal</div>
+<div class="value">Dog</div>
+</div>
+
+<div class="field">
+<div class="label">Living Situation</div>
+<div class="value">With Family</div>
+</div>
+
+<div class="field">
+<div class="label">Home Type</div>
+<div class="value">Apartment</div>
+</div>
+
+<div class="field">
+<div class="label">Do you have pets already?</div>
+<div class="value">Yes</div>
+</div>
+
+<div class="field">
+<div class="label">Why do you want to adopt this pet?</div>
+<div class="value">I love animals and want to give a safe home.</div>
+</div>
+
+<div class="checkbox">
+✔ User agreed to provide proper care, medical support, and a safe environment.
+</div>
+
+<!-- ACTION -->
+<div class="actions">
+<button class="accept">✅ Accept</button>
+<button class="reject">❌ Reject</button>
+</div>
+
+</div>
+
+</div>
+
+<script>
+// ===== SIDEBAR NAV =====
+const menu = document.getElementById("menu");
+const sidebar = document.getElementById("sidebar");
+const main = document.querySelector(".main");
+
+// Toggle sidebar
+menu.onclick = (e) => {
+  e.stopPropagation();
+  sidebar.classList.toggle("closed");
+  main.classList.toggle("full");
+};
+
+// Close when clicking outside
+document.addEventListener("click", (e) => {
+  const insideSidebar = sidebar.contains(e.target);
+  const isMenu = menu.contains(e.target);
+
+  if (!insideSidebar && !isMenu) {
+    sidebar.classList.add("closed");
+    main.classList.add("full");
+  }
+});
+
+// Prevent closing when clicking inside sidebar
+sidebar.onclick = (e) => {
+  e.stopPropagation();
+};
+
+
+
+// ===== APPLICATION ACTIONS =====
+const acceptBtn = document.querySelector(".accept");
+const rejectBtn = document.querySelector(".reject");
+
+// Accept button
+acceptBtn.onclick = () => {
+  alert("Application Accepted ✅");
+
+  acceptBtn.disabled = true;
+  rejectBtn.disabled = true;
+
+  acceptBtn.style.opacity = "0.6";
+  rejectBtn.style.opacity = "0.6";
+};
+
+// Reject button
+rejectBtn.onclick = () => {
+  alert("Application Rejected ❌");
+
+  acceptBtn.disabled = true;
+  rejectBtn.disabled = true;
+
+  acceptBtn.style.opacity = "0.6";
+  rejectBtn.style.opacity = "0.6";
+};
+document.getElementById("backBtn").onclick = () => {
+  window.history.back();
+};
+</script>
+
+</body>
+</html>

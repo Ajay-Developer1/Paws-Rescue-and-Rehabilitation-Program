@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registered NGOs</title>
+<link rel="stylesheet" href="./Header and nav.css">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI",sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#1e4fa1,#4b7bec);
+  min-height:100vh;
+  font-size:15px;
+  overflow-x:hidden;
+}
+
+/* ===== MAIN ===== */
+.main{
+  padding:20px;
+  margin-left:260px;
+  width:calc(100% - 260px);
+  transition:all 0.3s ease;
+}
+
+.main.full{
+  margin-left:0;
+  width:100%;
+}
+
+
+/* ===== TITLE ===== */
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:20px 0;
+}
+
+.top h1{
+  color:white;
+}
+
+.add-btn{
+  background:#27ae60;
+  color:white;
+  padding:10px 18px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+/* ===== CARDS ===== */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:15px;
+  margin-bottom:15px;
+}
+
+.card{
+  color:white;
+  padding:15px;
+  border-radius:10px;
+}
+
+.blue{background:#3498db;}
+.red{background:#e74c3c;}
+.teal{background:#16a085;}
+
+/* ===== TABLE ===== */
+.table{
+  margin-top:20px;
+  background:white;
+  border-radius:10px;
+  overflow:auto;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  table-layout:fixed;
+}
+
+th,td{
+  padding:12px;
+  text-align:center;
+  border-bottom:1px solid #eee;
+}
+
+th:first-child, td:first-child{
+  text-align:left;
+}
+
+/* ===== BUTTONS ===== */
+.status-btn{
+  padding:6px 12px;
+  border-radius:6px;
+  border:none;
+  color:white;
+  background:#3498db;
+  cursor:pointer;
+}
+
+.edit{ background:#2ecc71; }
+.delete{ background:#e74c3c; }
+
+/* ===== MODAL ===== */
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.5);
+  z-index:2000;
+}
+
+.modal-content{
+  background:white;
+  margin:5% auto;
+  padding:20px;
+  border-radius:12px;
+  width:90%;
+  max-width:500px;
+}
+
+.modal-header{
+  font-size:20px;
+  margin-bottom:15px;
+  color:#2b5fc7;
+}
+
+.form-group{
+  margin-bottom:15px;
+}
+
+.form-group input{
+  width:100%;
+  padding:10px;
+  border:1px solid #ddd;
+  border-radius:6px;
+}
+
+.modal-buttons{
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+}
+
+.btn-submit{ background:#27ae60; }
+.btn-cancel{ background:#95a5a6; }
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+
+  .sidebar{
+    width:220px;
+  }
+
+  .main{
+    margin-left:0;
+    width:100%;
+  }
+
+  .cards{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ✅ SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <h2 class="logo">
+  <img src="https://i.postimg.cc/NjDChGWh/Whats-App-Image-2026-03-23-at-12-33-09.jpg" alt="logo">
+  PAWS
+</h2>
+ <a href="admin_dashboard.html">Dashboard</a>
+  <a href="admin_rescue.html">Rescue Cases</a>
+  <a href="admin_add_ngo.html" class="active">NGOs</a>
+  <a href="medical_care.html">Medical Care</a>
+  <a href="./admin_adoption.html">Adoption</a>
+  <a href="./admin_shelter.html">Shelters</a>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="main">
+
+<!-- ✅ HEADER WITH HAMBURGER -->
+<div class="header">
+  <div class="header-left">
+    <span class="menu" id="menu">☰</span>
+
+    <div class="logo-image">
+      <img src="https://i.postimg.cc/NjDChGWh/Whats-App-Image-2026-03-23-at-12-33-09.jpg" alt="logo">
+      PAWS RESCUE
+    </div>
+  </div>
+
+  <div class="header-right">
+    🔔
+    <img src="https://i.postimg.cc/13R6TS5d/4th-hokage-PNG.webp" class="profile-img">
+  </div>
+</div>
+
+<!-- Title -->
+<div class="top">
+  <h1>Registered NGOs</h1>
+  <button class="add-btn">Add NGO</button>
+</div>
+
+<!-- Cards -->
+<div class="cards">
+  <div class="card blue">Animals Rescued<br><h2>567</h2></div>
+  <div class="card red">Active Cases<br><h2>178</h2></div>
+  <div class="card teal">Total Capacity<br><h2>472</h2></div>
+  <div class="card blue">Adoptions<br><h2>98</h2></div>
+</div>
+
+<!-- Table -->
+<div class="table">
+<table>
+<tr>
+<th>NGO Name</th>
+<th>Location</th>
+<th>Total Cases</th>
+<th>Capacity</th>
+<th>Action</th>
+</tr>
+
+<tr>
+<td>Hope Shelter</td>
+<td>Hyderabad</td>
+<td>134</td>
+<td>50</td>
+<td>
+<button class="status-btn">View</button>
+<button class="status-btn edit">Edit</button>
+<button class="status-btn delete">Delete</button>
+</td>
+</tr>
+
+
+<tr>
+<td>Animal Care Foundation</td>
+<td>Chennai</td>
+<td>156</td>
+<td>80</td>
+<td>
+<button class="status-btn">View</button>
+<button class="status-btn edit">Edit</button>
+<button class="status-btn delete">Delete</button>
+</td>
+</tr>
+
+<tr>
+<td>Rescue Dog Alliance</td>
+<td>Delhi</td>
+<td>87</td>
+<td>45</td>
+<td>
+<button class="status-btn">View</button>
+<button class="status-btn edit">Edit</button>
+<button class="status-btn delete">Delete</button>
+</td>
+</tr>
+
+<tr>
+<td>Wildlife Protection</td>
+<td>Mumbai</td>
+<td>203</td>
+<td>120</td>
+<td>
+<button class="status-btn">View</button>
+<button class="status-btn edit">Edit</button>
+<button class="status-btn delete">Delete</button>
+</td>
+</tr>
+
+<tr>
+<td>Pet Sanctuary</td>
+<td>Pune</td>
+<td>112</td>
+<td>70</td>
+<td>
+<button class="status-btn">View</button>
+<button class="status-btn edit">Edit</button>
+<button class="status-btn delete">Delete</button>
+</td>
+</tr>
+</table>
+</div>
+
+<!-- Add NGO Modal -->
+<div class="modal" id="addNGOModal">
+  <div class="modal-content">
+    <div class="modal-header">Add New NGO</div>
+    <form id="ngoForm">
+      <div class="form-group">
+        <label>NGO Name</label>
+        <input type="text" id="ngoName" placeholder="Enter NGO name" required>
+      </div>
+      <div class="form-group">
+        <label>Location</label>
+        <input type="text" id="ngoLocation" placeholder="Enter location" required>
+      </div>
+      <div class="form-group">
+        <label>Total Cases</label>
+        <input type="number" id="ngoCases" placeholder="Enter total cases" required>
+      </div>
+      <div class="form-group">
+        <label>Capacity</label>
+        <input type="number" id="ngoCapacity" placeholder="Enter capacity" required>
+      </div>
+      <div class="modal-buttons">
+        <button type="button" class="status-btn btn-cancel" id="cancelBtn">Cancel</button>
+        <button type="submit" class="status-btn btn-submit">Add NGO</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+</div>
+
+<!-- ✅ SIDEBAR SCRIPT -->
+<script>
+// ===== NAVBAR (SIDEBAR) =====
+const menu = document.getElementById("menu");
+const sidebar = document.getElementById("sidebar");
+const main = document.querySelector(".main");
+
+// Toggle sidebar
+menu.onclick = (e) => {
+  e.stopPropagation();
+
+  sidebar.classList.toggle("closed");
+  main.classList.toggle("full");
+};
+
+// Close when clicking outside
+document.addEventListener("click", (e) => {
+  const insideSidebar = sidebar.contains(e.target);
+  const isMenu = menu.contains(e.target);
+
+  if (!insideSidebar && !isMenu) {
+    sidebar.classList.add("closed");
+    main.classList.add("full");
+  }
+});
+
+// Prevent closing when clicking inside sidebar
+sidebar.onclick = (e) => {
+  e.stopPropagation();
+};
+
+
+
+// ===== NGO BUTTONS =====
+function setupNGOButtons() {
+  const viewButtons = document.querySelectorAll('.status-btn:not(.edit):not(.delete)');
+  const editButtons = document.querySelectorAll('.status-btn.edit');
+  const deleteButtons = document.querySelectorAll('.status-btn.delete');
+
+  // View
+  viewButtons.forEach(btn => {
+    btn.onclick = () => {
+      const row = btn.closest('tr');
+      const name = row.cells[0].textContent;
+      const location = row.cells[1].textContent;
+      const cases = row.cells[2].textContent;
+      const capacity = row.cells[3].textContent;
+
+      alert(`NGO: ${name}\nLocation: ${location}\nCases: ${cases}\nCapacity: ${capacity}`);
+    };
+  });
+
+  // Edit
+  editButtons.forEach(btn => {
+    btn.onclick = () => {
+      const row = btn.closest('tr');
+      const name = row.cells[0].textContent;
+
+      const newCapacity = prompt(`Edit capacity for ${name}:`, row.cells[3].textContent);
+
+      if (newCapacity) {
+        row.cells[3].textContent = newCapacity;
+        alert("Updated!");
+      }
+    };
+  });
+
+  // Delete
+  deleteButtons.forEach(btn => {
+    btn.onclick = () => {
+      const row = btn.closest('tr');
+      const name = row.cells[0].textContent;
+
+      if (confirm(`Delete ${name}?`)) {
+        row.remove();
+      }
+    };
+  });
+}
+
+
+
+// ===== ADD NGO MODAL =====
+function setupAddNGO() {
+  const addBtn = document.querySelector('.add-btn');
+  const modal = document.getElementById('addNGOModal');
+  const cancelBtn = document.getElementById('cancelBtn');
+  const form = document.getElementById('ngoForm');
+  const table = document.querySelector('.table table');
+
+  // Open modal
+  addBtn.onclick = () => {
+    modal.style.display = 'block';
+  };
+
+  // Cancel
+  cancelBtn.onclick = () => {
+    modal.style.display = 'none';
+    form.reset();
+  };
+
+  // Click outside modal
+  modal.onclick = (e) => {
+    if (e.target === modal) {
+      modal.style.display = 'none';
+      form.reset();
+    }
+  };
+
+  // Submit form
+  form.onsubmit = (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById('ngoName').value;
+    const location = document.getElementById('ngoLocation').value;
+    const cases = document.getElementById('ngoCases').value;
+    const capacity = document.getElementById('ngoCapacity').value;
+
+    const row = document.createElement('tr');
+
+    row.innerHTML = `
+      <td>${name}</td>
+      <td>${location}</td>
+      <td>${cases}</td>
+      <td>${capacity}</td>
+      <td>
+        <button class="status-btn">View</button>
+        <button class="status-btn edit">Edit</button>
+        <button class="status-btn delete">Delete</button>
+      </td>
+    `;
+
+    table.appendChild(row);
+
+    setupNGOButtons(); // reattach events
+
+    modal.style.display = 'none';
+    form.reset();
+  };
+}
+
+
+
+// ===== INIT =====
+document.addEventListener("DOMContentLoaded", () => {
+  setupNGOButtons();
+  setupAddNGO();
+});
+</script>
+
+</body>
+</html>

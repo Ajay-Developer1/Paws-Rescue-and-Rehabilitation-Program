@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adoption</title>
+
+<link rel="stylesheet" href="./Header and nav.css">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI",sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#1e4fa1,#4b7bec);
+  min-height:100vh;
+  font-size:15px;
+  overflow-x:hidden;
+}
+
+/* ===== MAIN ===== */
+.main{
+  padding:20px;
+  margin-left:260px;
+  width:calc(100% - 260px);
+  transition:all 0.3s ease;
+}
+
+.main.full{
+  margin-left:0;
+  width:100%;
+}
+
+/* ===== TITLE ===== */
+.top{
+  margin:20px 0;
+}
+
+.top h1{
+  color:white;
+}
+
+/* ===== CARDS ===== */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:15px;
+  margin-bottom:20px;
+}
+
+.card{
+  padding:18px;
+  border-radius:12px;
+  color:white;
+}
+
+.card h2{
+  margin-top:8px;
+}
+
+.green{background:#2ecc71;}
+.orange{background:#f39c12;}
+.blue{background:#3498db;}
+
+/* ===== TABLE ===== */
+.table{
+  background:white;
+  border-radius:12px;
+  overflow:auto;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+th,td{
+  padding:12px;
+  border-bottom:1px solid #eee;
+  text-align:center;
+}
+
+/* ===== STATUS ===== */
+.status{
+  padding:6px 10px;
+  border-radius:8px;
+  color:white;
+  font-size:12px;
+}
+
+.pending{background:#f39c12;}
+.approved{background:#2ecc71;}
+.rejected{background:#e74c3c;}
+
+/* ===== BUTTON ===== */
+.view-btn{
+  padding:6px 12px;
+  border:none;
+  border-radius:6px;
+  background:#3498db;
+  color:white;
+  cursor:pointer;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .main{
+    margin-left:0;
+    width:100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+ <h2 class="logo">
+    <img src="https://i.postimg.cc/NjDChGWh/Whats-App-Image-2026-03-23-at-12-33-09.jpg">
+    PAWS
+  </h2>
+  <a href="admin_dashboard.html">Dashboard</a>
+  <a href="admin_rescue.html">Rescue Cases</a>
+  <a href="admin_add_ngo.html">NGOs</a>
+  <a href="medical_care.html">Medical Care</a>
+  <a href="#" class="active">Adoption</a>
+  <a href="./admin_shelter.html">Shelters</a>
+</div>
+
+<div class="main">
+
+<!-- Header -->
+<div class="header">
+  <div class="header-left">
+    <span class="menu" id="menu">☰</span>
+
+    <div class="logo-image">
+      <img src="https://i.postimg.cc/NjDChGWh/Whats-App-Image-2026-03-23-at-12-33-09.jpg">
+      PAWS RESCUE
+    </div>
+  </div>
+
+  <div class="header-right">
+    🔔
+    <img src="https://i.postimg.cc/13R6TS5d/4th-hokage-PNG.webp" class="profile-img">
+  </div>
+</div>
+ <!-- BACK BUTTON -->
+  <div class="section-top">
+    <button class="back-btn" id="backBtn">
+      ← Back to Applications
+    </button>
+  </div>
+
+<!-- TITLE -->
+<div class="top">
+  <h1>Adoption Management</h1>
+</div>
+
+<!-- CARDS -->
+<div class="cards">
+  <div class="card green">
+    Adopted Pets
+    <h2 id="adoptedCount">12</h2>
+  </div>
+
+  <div class="card orange">
+    Pending Requests
+    <h2 id="pendingCount">5</h2>
+  </div>
+
+  <div class="card blue">
+    Total Requests
+    <h2 id="totalCount">20</h2>
+  </div>
+</div>
+
+<!-- TABLE -->
+<div class="table">
+<table>
+<tr>
+<th>Pet</th>
+<th>Adopter</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+<tr>
+<td>Dog</td>
+<td>Rahul</td>
+<td><span class="status pending">Pending</span></td>
+<td>
+<button class="view-btn">View</button>
+</td>
+</tr>
+
+<tr>
+<td>Cat</td>
+<td>Priya</td>
+<td><span class="status approved">Approved</span></td>
+<td>-</td>
+</tr>
+
+<tr>
+<td>Rabbit</td>
+<td>Arjun</td>
+<td><span class="status pending">Pending</span></td>
+<td>
+<button class="view-btn">View</button>
+</td>
+</tr>
+<tr>
+<td>Parrot</td>
+<td>Anjali</td>
+<td><span class="status pending">Pending</span></td>
+<td>
+<button class="view-btn">View</button>
+</td>
+</tr>
+
+<tr>
+<td>Golden Retriever</td>
+<td>Vikram</td>
+<td><span class="status approved">Approved</span></td>
+<td>
+<button class="view-btn">View</button>
+</td>
+</tr>
+</table>
+</div>
+
+</div>
+
+<script>
+// ===== SIDEBAR =====
+const menu = document.getElementById("menu");
+const sidebar = document.getElementById("sidebar");
+const main = document.querySelector(".main");
+
+menu.onclick = (e) => {
+  e.stopPropagation();
+  sidebar.classList.toggle("closed");
+  main.classList.toggle("full");
+};
+
+document.addEventListener("click", (e) => {
+  if (!sidebar.contains(e.target) && !menu.contains(e.target)) {
+    sidebar.classList.add("closed");
+    main.classList.add("full");
+  }
+});
+
+sidebar.onclick = (e) => e.stopPropagation();
+
+
+// ===== VIEW BUTTONS =====
+function setupViewButtons() {
+  const buttons = document.querySelectorAll(".view-btn");
+
+  buttons.forEach(btn => {
+    btn.onclick = () => {
+      const row = btn.closest("tr");
+
+      const pet = row.cells[0].textContent;
+      const adopter = row.cells[1].textContent;
+      const status = row.cells[2].textContent;
+
+      alert(`Pet: ${pet}\nAdopter: ${adopter}\nStatus: ${status}`);
+    };
+  });
+}
+
+
+// ===== COUNT UPDATE =====
+function updateCounts() {
+  const rows = document.querySelectorAll("table tr");
+
+  let adopted = 0;
+  let pending = 0;
+  let total = rows.length - 1;
+
+  rows.forEach((row, i) => {
+    if (i === 0) return;
+
+    const status = row.querySelector(".status").textContent;
+
+    if (status === "Approved") adopted++;
+    if (status === "Pending") pending++;
+  });
+
+  document.getElementById("adoptedCount").textContent = adopted;
+  document.getElementById("pendingCount").textContent = pending;
+  document.getElementById("totalCount").textContent = total;
+}
+
+
+// ===== INIT =====
+document.addEventListener("DOMContentLoaded", () => {
+  setupViewButtons();
+  updateCounts();
+});
+</script>
+</body>
+</html>

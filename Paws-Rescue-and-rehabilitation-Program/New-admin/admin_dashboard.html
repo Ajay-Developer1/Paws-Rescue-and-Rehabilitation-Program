@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paws Rescue Dashboard</title>
+<link rel="stylesheet" href="./Header and nav.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI",sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#1e4fa1,#4b7bec);
+  min-height:100vh;
+  font-size:15px;
+  overflow-x:hidden;
+}
+
+
+/* ===== MAIN CONTENT ===== */
+.main{
+  padding:20px;
+  margin-left:260px;                 /* push when sidebar open */
+  width:calc(100% - 260px);
+  transition:all 0.3s ease;
+}
+
+/* Full width when sidebar closed */
+.main.full{
+  margin-left:0;
+  width:100%;
+}
+
+/* ===== CARDS ===== */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:18px;
+  margin-bottom:20px;
+}
+
+.card{
+  padding:18px;
+  border-radius:12px;
+  color:white;
+  font-weight:bold;
+}
+
+.card h1{
+  font-size:24px;
+  margin-top:8px;
+}
+
+.blue{background:#2c6ed5;}
+.red{background:#e74c3c;}
+.green{background:#16a085;}
+
+/* ===== GRID ===== */
+.grid{
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:18px;
+}
+
+@media (max-width:1000px){
+  .grid{
+    grid-template-columns:1fr;
+  }
+}
+
+/* ===== BOX ===== */
+.box{
+  background:white;
+  border-radius:12px;
+  padding:18px;
+}
+
+.box h3{
+  font-size:17px;
+  margin-bottom:10px;
+}
+
+.box p{
+  margin:8px 0;
+}
+
+/* ===== CHART ===== */
+.chart-box{
+  height:400px;
+}
+
+.chart-box canvas{
+  height:100% !important;
+}
+
+/* ===== SIDE ===== */
+.side{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:768px){
+
+  .sidebar{
+    width:220px;
+  }
+
+  .main{
+    margin-left:0;
+    width:100%;
+  }
+
+  .cards{
+    grid-template-columns:1fr;
+  }
+
+  .grid{
+    grid-template-columns:1fr;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar" id="sidebar">
+  <h2 class="logo">
+  <img src="https://i.postimg.cc/NjDChGWh/Whats-App-Image-2026-03-23-at-12-33-09.jpg" alt="logo">
+  PAWS
+</h2>
+
+  <a href="admin_dashboard.html" class="active">Dashboard</a>
+<a href="admin_rescue.html">Rescue Cases</a>
+<a href="admin_add_ngo.html">NGOs</a>
+<a href="medical_care.html" >Medical Care</a>
+  <a href="./admin_adoption.html">Adoption</a>
+<a href="./admin_shelter.html">Shelters</a>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- Main -->
+<div class="main">
+
+<!-- Header -->
+
+<div class="header">
+  <div class="header-left">
+    <span class="menu" id="menu">☰</span>
+
+    <div class="logo-image">
+      <img src="https://i.postimg.cc/NjDChGWh/Whats-App-Image-2026-03-23-at-12-33-09.jpg" alt="logo">
+      PAWS RESCUE
+    </div>
+  </div>
+
+  <div class="header-right">
+    🔔
+    <img src="https://i.postimg.cc/13R6TS5d/4th-hokage-PNG.webp" class="profile-img">
+  </div>
+</div>
+
+<!-- Cards -->
+<div class="cards">
+  <div class="card blue">🐾 Total Rescue Requests <h1>178</h1></div>
+  <div class="card red">🚑 Active Cases <h1>24</h1></div>
+  <div class="card green">🏠 Animals for Adoption <h1>56</h1></div>
+  <div class="card blue">💊 Under Treatment <h1>32</h1></div>
+  <div class="card blue">🏢 Registered NGOs <h1>18</h1></div>
+</div>
+
+<!-- Content -->
+<div class="grid">
+
+  <!-- Left -->
+  <div>
+
+    <div class="box">
+      <h3>Recent Rescue Reports</h3>
+      <p>🐾 Injured cat found <span style="float:right;">Now</span></p>
+      <p>🏷️ Dog injured <span style="float:right;">10 mins</span></p>
+      <p>🏢 NGO assigned <span style="float:right;">20 mins</span></p>
+    </div>
+
+    <div class="box chart-box" style="margin-top:15px;">
+      <h3>Daily Animal Rescues</h3>
+      <canvas id="chart"></canvas>
+    </div>
+
+  </div>
+
+  <!-- Right -->
+  <div class="side">
+
+    <div class="box">
+      <h3>Adoption Requests</h3>
+      <p>🟢 Sarah - Pending Approval</p>
+      <p>🟡 John - Application Received</p>
+      <p>🔵 David - Approved</p>
+    </div>
+
+    <div class="box">
+      <h3>System Notifications</h3>
+      <p>🐾 New injury report</p>
+      <p>🏢 NGO dispatched</p>
+      <p>❤️ Adoption request received</p>
+    </div>
+
+    <div class="box">
+      <h3>Medical Care Status</h3>
+      <p>🔴 8 Under Diagnosis</p>
+      <p>🟡 14 In Treatment</p>
+      <p>🟢 7 Recovered</p>
+    </div>
+
+  </div>
+
+</div>
+
+</div>
+
+<script>
+// Get elements
+const menu = document.getElementById("menu");
+const sidebar = document.getElementById("sidebar");
+const main = document.querySelector(".main");
+
+
+// 🔥 Toggle sidebar (menu click)
+menu.onclick = (e) => {
+  e.stopPropagation(); // prevent outside click trigger
+
+  sidebar.classList.toggle("closed");
+  main.classList.toggle("full");
+};
+
+
+// 🔥 Close when clicking outside
+document.addEventListener("click", (e) => {
+
+  const insideSidebar = sidebar.contains(e.target);
+  const isMenu = menu.contains(e.target);
+
+  if (!insideSidebar && !isMenu) {
+    sidebar.classList.add("closed");
+    main.classList.add("full");
+  }
+
+});
+
+
+// 🔥 Prevent closing when clicking inside sidebar
+sidebar.onclick = (e) => {
+  e.stopPropagation();
+};
+
+
+// 🔥 Chart (your existing code - keep it)
+new Chart(document.getElementById("chart"),{
+  type:"line",
+  data:{
+    labels:["Apr 17","Apr 18","Apr 19","Apr 20","Apr 21","Apr 22","Apr 23"],
+    datasets:[{
+      data:[5,12,9,13,10,20,30],
+      borderWidth:3,
+      tension:0.4,
+      fill:true
+    }]
+  },
+  options:{
+    responsive:true,
+    maintainAspectRatio:false,
+    scales:{
+      x:{
+        title:{
+          display:true,
+          text:"Date",
+          font:{size:14,weight:"bold"}
+        }
+      },
+      y:{
+        title:{
+          display:true,
+          text:"Rescues",
+          font:{size:14,weight:"bold"}
+        }
+      }
+    },
+    plugins:{legend:{display:false}}
+  }
+});
+
+</script>
+
+</body>
+</html>
